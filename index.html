@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E0A2E">
+  <meta name="color-scheme" content="dark">
+  <title>Tengo algo para ti…</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <div class="festivities" aria-hidden="true">
+    <div class="balloon balloon--purple balloon--dots balloon--a">
+      <div class="balloon__orb"></div>
+      <div class="balloon__knot"></div>
+      <div class="balloon__string"></div>
+    </div>
+    <div class="balloon balloon--gold balloon--b">
+      <div class="balloon__orb"></div>
+      <div class="balloon__knot"></div>
+      <div class="balloon__string"></div>
+    </div>
+    <div class="balloon balloon--pink balloon--dots balloon--c">
+      <div class="balloon__orb"></div>
+      <div class="balloon__knot"></div>
+      <div class="balloon__string"></div>
+    </div>
+    <div class="balloon balloon--dark balloon--d">
+      <div class="balloon__orb"></div>
+      <div class="balloon__knot"></div>
+      <div class="balloon__string"></div>
+    </div>
+    <div class="balloon balloon--gold balloon--e">
+      <div class="balloon__orb"></div>
+      <div class="balloon__knot"></div>
+      <div class="balloon__string"></div>
+    </div>
+    <div class="balloon balloon--purple balloon--f">
+      <div class="balloon__orb"></div>
+      <div class="balloon__knot"></div>
+      <div class="balloon__string"></div>
+    </div>
+
+    <div class="gift gift--left">
+      <div class="gift__box">
+        <div class="gift__ribbon-v"></div>
+        <div class="gift__ribbon-h"></div>
+      </div>
+      <div class="gift__bow">
+        <div class="gift__bow-knot"></div>
+        <div class="gift__bow-tails"></div>
+      </div>
+    </div>
+    <div class="gift gift--right">
+      <div class="gift__box">
+        <div class="gift__ribbon-v"></div>
+        <div class="gift__ribbon-h"></div>
+      </div>
+      <div class="gift__bow">
+        <div class="gift__bow-knot"></div>
+        <div class="gift__bow-tails"></div>
+      </div>
+    </div>
+
+    <div class="confetti" id="confetti"></div>
+  </div>
+
+  <main class="stage" id="stage">
+
+    <section class="screen" data-section="0" id="intro">
+      <div class="screen__content">
+        <p class="screen__eyebrow mono reveal-item"></p>
+        <p class="screen__sub reveal-item"></p>
+        <button class="btn btn--primary reveal-item" data-action="next"></button>
+      </div>
+    </section>
+
+    <section class="screen screen--reveal" data-section="1" id="reveal-1" hidden>
+      <div class="screen__content">
+        <p class="screen__eyebrow mono reveal-item"></p>
+
+        <div class="heart-divider reveal-item" aria-hidden="true">
+          <span class="heart-divider__line"></span>
+          <span class="heart-divider__icon">❤️</span>
+          <span class="heart-divider__line"></span>
+        </div>
+
+        <h1 class="screen__hero reveal-item">
+          ¡Feliz<br>cumpleaños!
+        </h1>
+
+        <div class="script-name reveal-item">
+          <span class="script-name__text accent-name"></span>
+          <svg class="script-name__wave" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M10,6 Q55,2 110,6 T210,6" fill="none" stroke="#FFC94D" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="script-name__heart">❤️</span>
+        </div>
+
+        <div class="cake-spark reveal-item">
+          <span class="cake-spark__emoji">🎂</span>
+          <span class="cake-spark__star cake-spark__star--1">✦</span>
+          <span class="cake-spark__star cake-spark__star--2">✦</span>
+          <span class="cake-spark__star cake-spark__star--3">✦</span>
+          <span class="cake-spark__star cake-spark__star--4">✧</span>
+          <span class="cake-spark__star cake-spark__star--5">✦</span>
+          <span class="cake-spark__star cake-spark__star--6">✦</span>
+        </div>
+
+        <div class="glass-card reveal-item">
+          <p class="glass-card__text"></p>
+        </div>
+
+        <button class="btn btn--primary reveal-item" data-action="next"></button>
+      </div>
+    </section>
+
+    <section class="screen" data-section="2" id="bridge" hidden>
+
+      <div class="cards-grid" id="cards-container">
+        <article class="seal-card" data-card="0">
+          <div class="seal-card__sealed">
+            <span class="seal-card__stamp mono"></span>
+            <span class="seal-card__label mono"></span>
+          </div>
+          <div class="seal-card__content">
+            <p class="seal-card__num mono"></p>
+            <div class="polaroid">
+              <div class="polaroid__frame">
+                <img src="assets/photo.jpg" alt="">
+              </div>
+              <p class="polaroid__cap mono"></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="seal-card" data-card="1">
+          <div class="seal-card__sealed">
+            <span class="seal-card__stamp mono"></span>
+            <span class="seal-card__label mono"></span>
+          </div>
+          <div class="seal-card__content">
+            <p class="seal-card__num mono"></p>
+            <p class="seal-card__text"></p>
+          </div>
+        </article>
+
+        <article class="seal-card" data-card="2">
+          <div class="seal-card__sealed">
+            <span class="seal-card__stamp mono"></span>
+            <span class="seal-card__label mono"></span>
+          </div>
+          <div class="seal-card__content">
+            <p class="seal-card__num mono"></p>
+            <p class="seal-card__text"></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="cards-progress" id="cards-progress" aria-hidden="true">
+        <span class="cards-progress__dot" data-dot="0"></span>
+        <span class="cards-progress__dot" data-dot="1"></span>
+        <span class="cards-progress__dot" data-dot="2"></span>
+      </div>
+      <p class="screen__progress mono" id="unlock-count">0/3</p>
+
+      <button class="btn btn--ghost hidden" data-action="next" id="btn-after-cards"></button>
+    </section>
+
+    <section class="screen" data-section="3" id="almost" hidden>
+      <div class="screen__content">
+        <p class="screen__display reveal-item"></p>
+        <p class="screen__eyebrow mono reveal-item"></p>
+      </div>
+
+      <button class="envelope" id="envelope-btn" aria-label="Abrir sobre">
+        <div class="envelope__body">
+          <div class="envelope__flap">
+            <div class="envelope__seal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <span class="envelope__spark envelope__spark--tl">✦</span>
+              <span class="envelope__spark envelope__spark--tr">✦</span>
+              <span class="envelope__spark envelope__spark--bl">✦</span>
+              <span class="envelope__spark envelope__spark--br">✧</span>
+            </div>
+          </div>
+          <div class="envelope__hinge"></div>
+        </div>
+        <p class="envelope__label mono">¿Lo abres?</p>
+      </button>
+    </section>
+
+    <section class="screen" data-section="4" id="letter" hidden>
+      <div class="letter-content">
+        <div class="letter-content__text"></div>
+      </div>
+      <button class="btn btn--ghost reveal-item" data-action="next" style="margin-top: var(--space-xl)">Seguir →</button>
+    </section>
+
+    <section class="screen screen--final" data-section="5" id="final" hidden>
+      <div class="screen__content">
+        <p class="screen__eyebrow mono reveal-item"></p>
+        <p class="screen__display reveal-item"></p>
+        <h2 class="screen__name reveal-item accent-name"></h2>
+        <p class="screen__sub reveal-item"></p>
+      </div>
+      <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <div class="vinyl-player" id="vinyl-player">
+    <button class="vinyl-player__disc" aria-label="Reproducir música">
+      <div class="vinyl-player__grooves"></div>
+      <div class="vinyl-player__label"></div>
+    </button>
+    <div class="vinyl-player__info">
+      <span class="vinyl-player__info-label mono">Ahora suena</span>
+      <span class="vinyl-player__info-track" id="vinyl-track"></span>
+    </div>
+  </div>
+
+  <script src="scripts/config.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
