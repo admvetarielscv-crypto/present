@@ -11,6 +11,11 @@
 </head>
 <body>
 
+  <!-- ── Ambient layers ─────────────────── -->
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
   <div class="festivities" aria-hidden="true">
     <div class="balloon balloon--purple balloon--dots balloon--a">
       <div class="balloon__orb"></div>
@@ -73,7 +78,7 @@
       <div class="screen__content">
         <p class="screen__eyebrow mono reveal-item"></p>
         <p class="screen__sub reveal-item"></p>
-        <button class="btn btn--primary reveal-item" data-action="next"></button>
+        <button class="btn btn--primary btn--pulse reveal-item" data-action="next"></button>
       </div>
     </section>
 
@@ -91,22 +96,32 @@
           ¡Feliz<br>cumpleaños!
         </h1>
 
-        <div class="script-name reveal-item">
-          <span class="script-name__text accent-name"></span>
+        <div class="script-name reveal-item" data-anim="handwritten">
+          <span class="script-name__text accent-name" data-text=""></span>
           <svg class="script-name__wave" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M10,6 Q55,2 110,6 T210,6" fill="none" stroke="#FFC94D" stroke-width="3" stroke-linecap="round"/>
+            <path class="script-name__wave-path" d="M10,6 Q55,2 110,6 T210,6" fill="none" stroke="#FFC94D" stroke-width="3" stroke-linecap="round"/>
           </svg>
           <span class="script-name__heart">❤️</span>
         </div>
 
-        <div class="cake-spark reveal-item">
+        <div class="cake-spark reveal-item" id="cake-spark">
           <span class="cake-spark__emoji">🎂</span>
+          <span class="cake-spark__candle cake-spark__candle--1"></span>
+          <span class="cake-spark__candle cake-spark__candle--2"></span>
+          <span class="cake-spark__candle cake-spark__candle--3"></span>
+          <span class="cake-spark__flame cake-spark__flame--1">🔥</span>
+          <span class="cake-spark__flame cake-spark__flame--2">🔥</span>
+          <span class="cake-spark__flame cake-spark__flame--3">🔥</span>
+          <span class="cake-spark__smoke cake-spark__smoke--1">💨</span>
+          <span class="cake-spark__smoke cake-spark__smoke--2">💨</span>
+          <span class="cake-spark__smoke cake-spark__smoke--3">💨</span>
           <span class="cake-spark__star cake-spark__star--1">✦</span>
           <span class="cake-spark__star cake-spark__star--2">✦</span>
           <span class="cake-spark__star cake-spark__star--3">✦</span>
           <span class="cake-spark__star cake-spark__star--4">✧</span>
           <span class="cake-spark__star cake-spark__star--5">✦</span>
           <span class="cake-spark__star cake-spark__star--6">✦</span>
+          <p class="cake-spark__wish mono">Pidele un deseo y sopla… ✨</p>
         </div>
 
         <div class="glass-card reveal-item">
@@ -122,8 +137,12 @@
       <div class="cards-grid" id="cards-container">
         <article class="seal-card" data-card="0">
           <div class="seal-card__sealed">
-            <span class="seal-card__stamp mono"></span>
+            <span class="seal-card__stamp mono">
+              <span class="seal-card__stamp-num"></span>
+              <span class="seal-card__crack"></span>
+            </span>
             <span class="seal-card__label mono"></span>
+            <span class="seal-card__hint mono">toca para abrir</span>
           </div>
           <div class="seal-card__content">
             <p class="seal-card__num mono"></p>
@@ -138,8 +157,12 @@
 
         <article class="seal-card" data-card="1">
           <div class="seal-card__sealed">
-            <span class="seal-card__stamp mono"></span>
+            <span class="seal-card__stamp mono">
+              <span class="seal-card__stamp-num"></span>
+              <span class="seal-card__crack"></span>
+            </span>
             <span class="seal-card__label mono"></span>
+            <span class="seal-card__hint mono">toca para abrir</span>
           </div>
           <div class="seal-card__content">
             <p class="seal-card__num mono"></p>
@@ -149,8 +172,12 @@
 
         <article class="seal-card" data-card="2">
           <div class="seal-card__sealed">
-            <span class="seal-card__stamp mono"></span>
+            <span class="seal-card__stamp mono">
+              <span class="seal-card__stamp-num"></span>
+              <span class="seal-card__crack"></span>
+            </span>
             <span class="seal-card__label mono"></span>
+            <span class="seal-card__hint mono">toca para abrir</span>
           </div>
           <div class="seal-card__content">
             <p class="seal-card__num mono"></p>
@@ -196,18 +223,39 @@
 
     <section class="screen" data-section="4" id="letter" hidden>
       <div class="letter-content">
+        <div class="letter-content__corner" aria-hidden="true"></div>
         <div class="letter-content__text"></div>
       </div>
       <button class="btn btn--ghost reveal-item" data-action="next" style="margin-top: var(--space-xl)">Seguir →</button>
     </section>
 
-    <section class="screen screen--final" data-section="5" id="final" hidden>
+    <section class="screen" data-section="5" id="bonus" hidden>
+      <div class="screen__content">
+        <p class="screen__eyebrow mono reveal-item" id="bonus-eyebrow"></p>
+        <h2 class="screen__display reveal-item" id="bonus-title"></h2>
+        <p class="screen__sub reveal-item" id="bonus-sub"></p>
+      </div>
+      <div class="coupons" id="coupons"></div>
+      <button class="btn btn--primary reveal-item" data-action="next" id="btn-after-coupons"></button>
+    </section>
+
+    <section class="screen screen--final" data-section="6" id="final" hidden>
       <div class="screen__content">
         <p class="screen__eyebrow mono reveal-item"></p>
         <p class="screen__display reveal-item"></p>
         <h2 class="screen__name reveal-item accent-name"></h2>
         <p class="screen__sub reveal-item"></p>
       </div>
+
+      <div class="wish-lantern reveal-item">
+        <p class="wish-lantern__hint mono" id="wish-hint"></p>
+        <div class="wish-lantern__form">
+          <input type="text" class="wish-lantern__input" id="wish-input" maxlength="60" autocomplete="off" />
+          <button class="wish-lantern__btn" id="wish-btn"></button>
+        </div>
+        <p class="wish-lantern__counter mono" id="wish-counter"></p>
+      </div>
+
       <div class="fireflies" id="fireflies" aria-hidden="true"></div>
     </section>
 
